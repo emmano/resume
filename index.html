@@ -405,6 +405,19 @@
           </ul>
         </div></article>
 
+        <article class="job current reveal"><div class="job-card">
+          <div class="job-top"><span class="company">Infact</span><span class="when">Aug 2024 – Present</span></div>
+          <div class="title">Founder &amp; Engineer <span class="badge">Own company</span></div>
+          <p class="blurb">AI fact-checking platform (factly.fyi): consumer apps, social bots and a B2B intelligence API. I designed and built the whole platform.</p>
+          <ul>
+            <li><span class="k">Agentic pipeline:</span> multi-stage LLM pipeline (OpenAI Agents SDK) that resolves text, links, YouTube and images, extracts claims, gathers evidence (web search, Google Fact Check API), validates, rescores deterministically and calibrates verdicts with a Bayesian model from user feedback.</li>
+            <li><span class="k">Platform:</span> 4 FastAPI services on Google Cloud Run (mobile, admin, B2B, bots) with MongoDB Atlas and vector search for deduplication and retrieval, SSE streaming with reconnection, Cloud Tasks and Scheduler jobs, pipeline tracing and per-request cost tracking.</li>
+            <li><span class="k">Evals &amp; quality:</span> 3-tier golden-dataset evals (curated sets block CI; feedback-generated candidates warn), a human-in-the-loop verdict-quality plan, and 14 GitHub Actions workflows for tests, deploys and AI PR review.</li>
+            <li><span class="k">Surfaces:</span> Kotlin Multiplatform app (Android and iOS), React admin and B2B dashboards, a Chrome extension, an MCP server, and bots for Telegram, WhatsApp, Instagram, Reddit, Bluesky and Mastodon.</li>
+            <li><span class="k">AI-first workflow:</span> 1,500+ commits shipped with a Claude Code setup of scoped rules, skills (issue-to-PR, preflight, security review) and parallel worktrees.</li>
+          </ul>
+        </div></article>
+
         <article class="job reveal"><div class="job-card">
           <div class="job-top"><span class="company">Haul</span><span class="when">Feb 2024 – Aug 2025</span></div>
           <div class="title">Senior Mobile Engineer <span class="badge">Contract</span></div>
@@ -469,10 +482,10 @@
           <span class="tag">WebRTC</span><span class="tag">LiveKit</span><span class="tag">Signal protocol</span><span class="tag">RingRTC</span><span class="tag">libsignal</span><span class="tag">protobuf</span>
         </div></div>
         <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Backend &amp; cloud</h3><div class="tags">
-          <span class="tag">TypeScript</span><span class="tag">Node</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Rust</span><span class="tag">Ktor</span><span class="tag">Supabase</span><span class="tag">OAuth 2.0</span><span class="tag">Epic integration</span><span class="tag">AWS Lambda</span><span class="tag">Docker</span><span class="tag">Firebase</span>
+          <span class="tag">TypeScript</span><span class="tag">Node</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Rust</span><span class="tag">Ktor</span><span class="tag">Supabase</span><span class="tag">OAuth 2.0</span><span class="tag">Epic integration</span><span class="tag">MongoDB</span><span class="tag">AWS Lambda</span><span class="tag">Google Cloud Run</span><span class="tag">Docker</span><span class="tag">Firebase</span>
         </div></div>
         <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>AI engineering</h3><div class="tags">
-          <span class="tag">Claude Code</span><span class="tag">Agent harnesses</span><span class="tag">Skills &amp; hooks</span><span class="tag">Spec-driven dev</span><span class="tag">AI code review</span><span class="tag">ML fundamentals</span>
+          <span class="tag">Agentic LLM pipelines</span><span class="tag">RAG &amp; vector search</span><span class="tag">Golden-set evals</span><span class="tag">Claude Code</span><span class="tag">Agent harnesses</span><span class="tag">Skills &amp; hooks</span><span class="tag">Spec-driven dev</span><span class="tag">AI code review</span><span class="tag">ML fundamentals</span>
         </div></div>
         <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>Craft</h3><div class="tags">
           <span class="tag">Kotlin Multiplatform</span><span class="tag">MVVM</span><span class="tag">Clean Architecture</span><span class="tag">Dagger / Hilt</span><span class="tag">Koin</span><span class="tag">Compiler plugins</span><span class="tag">TDD</span><span class="tag">Espresso</span><span class="tag">Robolectric</span>
@@ -513,7 +526,7 @@
         <a class="post reveal" href="https://proandroiddev.com/compose-for-di-35b44ba4099b"><div class="meta">ProAndroidDev · 2025</div><div class="t">Compose for DI?</div><div class="d">Building a dependency-injection framework on the Jetpack Compose runtime, with a Kotlin compiler plugin.</div><span class="arrow">Read →</span></a>
         <a class="post reveal" href="https://proandroiddev.com/oh-looper-where-is-my-mock-5e4762ba866"><div class="meta">ProAndroidDev · 2020</div><div class="t">Oh Looper. Where is my Mock?</div><div class="d">How Robolectric sandboxes Android classes, and how to test code that depends on Looper.</div><span class="arrow">Read →</span></a>
         <a class="post reveal" href="https://medium.com/@emmanuelortiguela/are-you-tired-of-rewriting-recyclerview-adapters-f99ec18598bc"><div class="meta">Medium · 2019</div><div class="t">Are you tired of rewriting RecyclerView Adapters?</div><div class="d">Adapt, a Kotlin DSL for RecyclerView adapters built on Data Binding.</div><span class="arrow">Read →</span></a>
-        <div class="post reveal"><div class="meta">Project · 2024 – 2026</div><div class="t">Infact</div><div class="d">Kotlin Multiplatform app for Android and iOS with a Ktor backend, admin and B2B dashboards, and a Chrome extension.</div></div>
+        <div class="post reveal"><div class="meta">Company · 2024 – Present</div><div class="t">Infact</div><div class="d">AI fact-checking platform: agentic LLM pipeline on FastAPI and Cloud Run, Kotlin Multiplatform app, dashboards, Chrome extension and social bots.</div></div>
         <a class="post reveal" href="https://github.com/emmano"><div class="meta">Open source · GitHub</div><div class="t">android-mva · Scopes</div><div class="d">Android architecture libraries: an MVA sample app, and simpler Dagger ObjectGraph scopes.</div><span class="arrow">View on GitHub →</span></a>
       </div>
     </div>
@@ -562,7 +575,7 @@
     <div class="cv-label">Profile</div>
     <div class="cv-body">
       <div>
-        <p class="lead">Self-taught lead mobile engineer with 12+ years shipping Android and iOS apps: Android tech lead on a <b>Webby Award-winning</b> app for St. Jude, lead mobile developer for St. Jude's HIPAA-compliant, Epic-integrated patient apps, and consumer apps for Papa John's, Panera and Royal Caribbean. Since 2025, leading Android and building backend services at Jamb, an AI-native calling platform on the Signal stack. Fluent in AI-assisted engineering, and an independent security researcher recognized by <b>Google</b> and <b>Philips Hue</b>.</p>
+        <p class="lead">Self-taught lead mobile engineer with 12+ years shipping Android and iOS apps: Android tech lead on a <b>Webby Award-winning</b> app for St. Jude, lead mobile developer for St. Jude's HIPAA-compliant, Epic-integrated patient apps, and consumer apps for Papa John's, Panera and Royal Caribbean. Founder of Infact, an AI fact-checking platform with an agentic LLM pipeline, evals and a multi-service cloud backend; since 2025 also leading Android and building backend services at Jamb, an AI-native calling platform on the Signal stack. Fluent in AI-assisted engineering, and an independent security researcher recognized by <b>Google</b> and <b>Philips Hue</b>.</p>
         <p class="lead">Deeply curious and quick to learn: I pick up whatever language, platform or system the problem needs.</p>
       </div>
     </div>
@@ -580,6 +593,16 @@
           <li>Built backend features in the TypeScript agent API and CLI (Supabase, AWS): org provisioning with Signal-authenticated sign-up, user groups, phone-number lifecycle and AI answering-service sync.</li>
           <li>Contributed to the Signal server, Rust calling service, registration service, FastAPI AI server and shared protobuf contracts; extended RingRTC (Rust, WebRTC) for live-call invites, audio-only group calls and raw PCM audio for AI.</li>
           <li>Put in place and maintain the team's Claude Code harness: <code>CLAUDE.md</code> and scoped rules, spec-driven design docs, custom skills for upstream Signal syncs and pre-merge checks, hooks, and AI PR review in GitHub Actions.</li>
+        </ul>
+      </div>
+
+      <div class="cv-job">
+        <div class="cv-row"><div class="cv-co">Infact <span class="r">· Founder &amp; Engineer (own company)</span></div><div class="cv-when">Aug 2024 – Present</div></div>
+        <div class="cv-role">AI fact-checking platform (factly.fyi): consumer apps, social bots and a B2B intelligence API, designed and built end to end.</div>
+        <ul>
+          <li>Built an agentic LLM pipeline (OpenAI Agents SDK): input resolution, claim extraction, evidence retrieval, validation, deterministic rescoring and Bayesian calibration from user feedback.</li>
+          <li>Runs as 4 FastAPI services on Google Cloud Run with MongoDB Atlas vector search, SSE streaming, Cloud Tasks, tracing and cost tracking; 3-tier golden-dataset evals gate CI across 14 GitHub Actions workflows.</li>
+          <li>Shipped a Kotlin Multiplatform app, React admin and B2B dashboards, a Chrome extension, an MCP server and six social bots, with an AI-first Claude Code workflow.</li>
         </ul>
       </div>
 
@@ -643,9 +666,9 @@
         <dt>Mobile</dt><dd>Kotlin, Jetpack Compose, Coroutines &amp; Flow, Java, RxJava, Swift, SwiftUI, React Native</dd>
         <dt>Multiplatform</dt><dd>Kotlin Multiplatform, Compose Multiplatform, Ktor</dd>
         <dt>Real-time</dt><dd>WebRTC, LiveKit, Signal protocol (libsignal, RingRTC), protobuf</dd>
-        <dt>Backend</dt><dd>TypeScript, Node, Python, FastAPI, Rust, Supabase, AWS Lambda, Docker, Firebase</dd>
+        <dt>Backend</dt><dd>TypeScript, Node, Python, FastAPI, Rust, MongoDB, Supabase, AWS, Google Cloud Run, Docker, Firebase</dd>
         <dt>Craft</dt><dd>MVVM, Clean Architecture, Dagger / Hilt, Koin, compiler plugins, TDD, Espresso, Robolectric</dd>
-        <dt>AI</dt><dd>Claude Code, agent harnesses, skills &amp; hooks, spec-driven development, AI code review</dd>
+        <dt>AI</dt><dd>Agentic LLM pipelines, RAG &amp; vector search, golden-set evals, Claude Code harnesses, AI code review</dd>
         <dt>Healthcare</dt><dd>Epic integration, OAuth 2.0, HIPAA-compliant apps</dd>
         <dt>Security</dt><dd>Mobile pentesting, Smali, APK reverse engineering</dd>
         <dt>Languages</dt><dd>English and Spanish (native)</dd>
