@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emmanuel Ortiguela · Lead Mobile & Backend Engineer</title>
+<meta name="description" content="Emmanuel Ortiguela: lead mobile and backend engineer. 12+ years shipping Android and iOS apps, real-time communications on the Signal stack, AI-assisted engineering, and security research.">
+<meta property="og:title" content="Emmanuel Ortiguela · Lead Mobile & Backend Engineer">
+<meta property="og:description" content="Android, Kotlin Multiplatform, real-time communications and security research. Webby Award-winning work for St. Jude.">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#10262f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2310262f' stroke='%236fd0c9' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%236fd0c9' text-anchor='middle'%3EEO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f8f6;
+    --surface: #ffffff;
+    --ink: #142028;
+    --muted: #5b6774;
+    --line: #e3e7ea;
+    --accent: #0d7380;
+    --accent-soft: rgba(13, 115, 128, 0.09);
+    --hero: #0e232b;
+    --hero-2: #12343d;
+    --hero-ink: #e4eef0;
+    --hero-muted: #9bb3b9;
+    --glow: #6fd0c9;
+    --shadow: 0 1px 2px rgba(16, 38, 47, .04), 0 8px 24px rgba(16, 38, 47, .06);
+    --radius: 16px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1418;
+      --surface: #111e24;
+      --ink: #e3ecee;
+      --muted: #93a6ad;
+      --line: #1f3038;
+      --accent: #6fd0c9;
+      --accent-soft: rgba(111, 208, 201, 0.1);
+      --hero: #081014;
+      --hero-2: #0e252c;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.6; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  b, strong { font-weight: 600; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .86em; color: var(--accent); background: var(--accent-soft); padding: .08em .38em; border-radius: 5px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  nav.top {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--hero) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--hero-ink); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .mono {
+    width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--glow); color: var(--glow);
+    display: grid; place-items: center; font-family: "Fraunces", Georgia, serif; font-size: 12px; font-weight: 700;
+  }
+  .links { display: flex; gap: 22px; align-items: center; }
+  .links a { color: var(--hero-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .links a:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .15s, background .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--glow); color: #0b1d22 !important; box-shadow: 0 6px 20px rgba(111, 208, 201, .25); }
+  .btn-ghost { color: var(--hero-ink) !important; border: 1px solid rgba(255,255,255,.18); }
+  .btn-ghost:hover { background: rgba(255,255,255,.06); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: var(--hero-ink);
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(111, 208, 201, .18), transparent 60%),
+      radial-gradient(700px 420px at -10% 110%, rgba(13, 115, 128, .35), transparent 60%),
+      linear-gradient(160deg, var(--hero) 0%, var(--hero-2) 100%);
+    padding: 88px 0 96px;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 75%);
+  }
+  .hero .wrap { position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--glow); margin-bottom: 22px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 4px rgba(111,208,201,.18); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(111,208,201,0); } }
+  h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.02em;
+    font-size: clamp(44px, 7.4vw, 84px); line-height: 1.0; color: #fff;
+  }
+  .role { margin-top: 18px; font-size: clamp(18px, 2.3vw, 23px); font-weight: 500; color: var(--hero-ink); }
+  .role em { font-style: normal; color: var(--glow); }
+  .lede { margin-top: 20px; max-width: 680px; font-size: 17.5px; color: var(--hero-muted); }
+  .cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .socials { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .socials a { color: var(--hero-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; transition: color .2s; }
+  .socials a:hover { color: #fff; }
+  .socials svg { width: 16px; height: 16px; opacity: .85; }
+
+  /* ---------- Stats ---------- */
+  .stats { margin-top: -48px; position: relative; z-index: 2; }
+  .stats .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 20px 18px;
+  }
+  .stat .big { font-family: "Fraunces", Georgia, serif; font-size: 23px; font-weight: 600; line-height: 1.15; color: var(--ink); }
+  .stat .small { margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 72px 0 8px; }
+  .sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 28px; }
+  .sec-num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); }
+  h2 { font-family: "Fraunces", Georgia, serif; font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
+
+  .about { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: start; }
+  .about p { font-size: 17.5px; color: var(--ink); }
+  .about p + p { margin-top: 14px; }
+  .quote {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 26px 26px 24px; position: relative;
+  }
+  .quote::before { content: "\201C"; position: absolute; top: -6px; left: 20px; font-family: "Fraunces", serif; font-size: 72px; color: var(--accent); line-height: 1; }
+  .quote p { font-family: "Fraunces", Georgia, serif; font-size: 20px; line-height: 1.45; font-weight: 500; margin-top: 18px; }
+  .quote .tags { margin-top: 16px; }
+
+  /* ---------- Timeline ---------- */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--line) 85%); border-radius: 2px; }
+  .job { position: relative; padding-bottom: 34px; }
+  .job::before {
+    content: ""; position: absolute; left: -30px; top: 7px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--accent);
+  }
+  .job.current::before { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+  .job-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 24px 26px; transition: transform .2s, box-shadow .2s;
+  }
+  .job-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16,38,47,.05), 0 16px 36px rgba(16,38,47,.09); }
+  .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .company { font-family: "Fraunces", Georgia, serif; font-size: 23px; font-weight: 600; color: var(--accent); }
+  .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .title { margin-top: 2px; font-weight: 600; font-size: 15.5px; }
+  .blurb { margin-top: 8px; color: var(--muted); font-size: 15.5px; }
+  .job ul { list-style: none; margin-top: 14px; display: grid; gap: 9px; }
+  .job li { position: relative; padding-left: 20px; font-size: 15.5px; }
+  .job li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); opacity: .8; }
+  .job li .k { font-weight: 600; }
+  .sub { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .sub:first-of-type { margin-top: 12px; }
+  .sub-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; font-style: italic; }
+  .badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; font-style: normal; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; }
+  .earlier { font-size: 15px; color: var(--muted); }
+
+  /* ---------- Chips / skills ---------- */
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--ink); border: 1px solid transparent; white-space: nowrap;
+  }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .skill-card h3 { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+  .skill-card h3 svg { width: 18px; height: 18px; }
+
+  /* ---------- Security ---------- */
+  .sec-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); }
+  .panel.dark {
+    background: linear-gradient(160deg, var(--hero) 0%, var(--hero-2) 100%); color: var(--hero-ink); border-color: transparent;
+  }
+  .panel.dark .kicker { color: var(--glow); }
+  .kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .panel.dark .big { font-family: "Fraunces", Georgia, serif; font-size: 27px; line-height: 1.2; margin-top: 12px; color: #fff; }
+  .panel.dark p { margin-top: 12px; color: var(--hero-muted); font-size: 15px; }
+  .panel.dark a { color: var(--glow); text-decoration: none; font-weight: 600; }
+  .panel ul { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+  .panel li { position: relative; padding-left: 20px; font-size: 15.5px; }
+  .panel li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); opacity: .8; }
+
+  /* ---------- Writing ---------- */
+  .posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .post {
+    display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; box-shadow: var(--shadow); transition: transform .2s, border-color .2s;
+  }
+  a.post:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .post .meta { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--muted); }
+  .post .t { margin-top: 6px; font-family: "Fraunces", Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.25; }
+  .post .d { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
+  .post .arrow { color: var(--accent); font-weight: 600; font-size: 14px; margin-top: 10px; display: inline-block; }
+
+  /* ---------- Education ---------- */
+  .edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .edu .panel h4 { font-family: "Fraunces", Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.25; margin-top: 8px; }
+  .edu .panel p { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
+  .edu a { text-decoration: none; }
+  .edu a:hover h4 { color: var(--accent); }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 80px; background: linear-gradient(160deg, var(--hero) 0%, var(--hero-2) 100%); color: var(--hero-ink); padding: 64px 0 40px; }
+  footer h2 { color: #fff; }
+  footer p { color: var(--hero-muted); margin-top: 12px; max-width: 560px; }
+  footer .cta { margin-top: 26px; }
+  .fine { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; color: var(--hero-muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(14px); }
+  .reveal { transition: opacity .6s ease, transform .6s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 920px) {
+    .stats .grid { grid-template-columns: repeat(2, 1fr); }
+    .stats .stat:last-child { grid-column: span 2; }
+    .about, .sec-grid { grid-template-columns: 1fr; }
+    .skills, .edu { grid-template-columns: 1fr 1fr; }
+    .links a:not(.btn) { display: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: 60px 0 84px; }
+    .skills, .edu, .posts { grid-template-columns: 1fr; }
+    .timeline { padding-left: 22px; }
+    .timeline::before { left: 4px; }
+    .job::before { left: -22px; width: 12px; height: 12px; }
+    .job-card { padding: 20px 18px; }
+    .brand span.name { display: none; }
+  }
+  @media print {
+    nav.top, .cta, footer .cta { display: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono">EO</span><span class="name">Emmanuel Ortiguela</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#security">Security</a>
+      <a href="#writing">Writing</a>
+      <a class="btn btn-primary" href="Emmanuel_Ortiguela_Resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+        Resume PDF
+      </a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Madrid, Spain · Open to new roles</div>
+    <h1>Emmanuel<br>Ortiguela</h1>
+    <div class="role">Lead Mobile &amp; Backend Engineer · <em>Android, Kotlin Multiplatform, real-time comms</em></div>
+    <p class="lede">12+ years shipping Android and iOS apps, from a Webby Award-winning app for St. Jude to Signal-based calling at Jamb. I work across the stack, from the UI down to WebRTC, and I'm also an independent security researcher.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:emmanuel.ortiguela@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Get in touch
+      </a>
+      <a class="btn btn-ghost" href="Emmanuel_Ortiguela_Resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+        Download resume
+      </a>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/emmano"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>github.com/emmano</a>
+      <a href="https://www.linkedin.com/in/emmanuel-ortiguela-0869b284"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      <a href="https://medium.com/@emmanuelortiguela"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.3" ry="5.8"/></svg>Medium</a>
+      <a href="https://hackerone.com/emmano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>HackerOne</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap grid">
+    <div class="stat reveal"><div class="big">12+ years</div><div class="small">shipping Android and iOS apps</div></div>
+    <div class="stat reveal"><div class="big">Webby Award</div><div class="small">Android tech lead on St. Jude's app</div></div>
+    <div class="stat reveal"><div class="big">Google · Philips Hue</div><div class="small">security thank-you boards</div></div>
+    <div class="stat reveal"><div class="big">AI-native</div><div class="small">Claude Code harness, skills and agentic PR review</div></div>
+    <div class="stat reveal"><div class="big">99th percentile</div><div class="small">Pluralsight IQ, Android and Kotlin</div></div>
+  </div>
+</div>
+
+<main>
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">01</span><h2>About</h2><span class="rule"></span></div>
+      <div class="about">
+        <div class="reveal">
+          <p>I'm a self-taught lead mobile engineer. I've been Android tech lead on a <b>Webby Award-winning</b> app for St. Jude, lead mobile developer for St. Jude's HIPAA-compliant patient apps, and an engineer on consumer apps for Papa John's, Panera and Royal Caribbean.</p>
+          <p>Since 2025 I've been leading Android and building backend services at <b>Jamb</b>, an AI-native calling platform on the Signal stack. I'm fluent in AI-assisted engineering: I put in place, and work daily within, agent harnesses (context, rules, skills, hooks and automated review) that make coding agents productive on real production codebases.</p>
+          <p>I'm strong in Kotlin, Jetpack Compose and Kotlin Multiplatform, with a long record of TDD, pairing and mentoring. I'm native in English and Spanish.</p>
+        </div>
+        <div class="quote reveal">
+          <p>Deeply curious and quick to learn. I pick up whatever language, platform or system the problem needs.</p>
+          <div class="tags">
+            <span class="tag">Swift</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">Rust</span><span class="tag">WebRTC internals</span><span class="tag">Signal protocol</span><span class="tag">Compiler plugins</span><span class="tag">Machine learning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">02</span><h2>Experience</h2><span class="rule"></span></div>
+      <div class="timeline">
+
+        <article class="job current reveal"><div class="job-card">
+          <div class="job-top"><span class="company">Jamb</span><span class="when">May 2025 – Present</span></div>
+          <div class="title">Senior Software Engineer, Mobile &amp; Backend <span class="badge">Consultant</span></div>
+          <p class="blurb">AI-native calling and messaging platform on the Signal protocol stack. I lead Android and build backend services on a cross-functional mobile, backend and AI team.</p>
+          <ul>
+            <li><span class="k">Android:</span> lead development on the team's Signal-Android fork, driving organizations and business numbers, the AI receptionist, native-dialer calling with call attribution and picture-in-picture, and transcripts.</li>
+            <li><span class="k">Launch:</span> helped take the first native client from prototype to the Play Store in about 4 months (Kotlin, Compose, Koin, LiveKit), with calling, recording, live transcription and translation, and Telecom integration.</li>
+            <li><span class="k">Backend:</span> built core features in the TypeScript agent API and CLI (Supabase, AWS): org provisioning with Signal-authenticated sign-up, user groups, phone-number lifecycle and AI answering-service sync.</li>
+            <li><span class="k">Platform:</span> contributed to the Signal server, Rust calling service, registration service, FastAPI AI server and shared protobuf contracts.</li>
+            <li><span class="k">AI engineering:</span> put in place and maintain the team's Claude Code harness for the Android codebase: <code>CLAUDE.md</code> and scoped rules, spec-driven design docs, custom skills for upstream Signal syncs and pre-merge checks, hooks, and AI PR review and <code>@claude</code> agents in GitHub Actions.</li>
+            <li><span class="k">Real-time:</span> extended RingRTC (Rust, WebRTC) with the calling team: adding people to live calls, audio-only group calls, raw PCM audio for AI processing, and WebRTC upgrades.</li>
+          </ul>
+        </div></article>
+
+        <article class="job reveal"><div class="job-card">
+          <div class="job-top"><span class="company">Haul</span><span class="when">Feb 2024 – Aug 2025</span></div>
+          <div class="title">Senior Mobile Engineer <span class="badge">Contract</span></div>
+          <p class="blurb">Shopping-deals app with a personalized feed, search and community. Main Android engineer, also building for iOS and the backend.</p>
+          <ul>
+            <li><span class="k">Android:</span> built most of the Kotlin and Compose app (320+ commits): deals feed, trending deals, search with filters and sorting, paging with dynamic prefetch, and baseline profiles for faster startup.</li>
+            <li><span class="k">iOS &amp; backend:</span> feed, search and filtering in SwiftUI; AWS Lambda services for feed caching and trending deals; and an ML data pipeline producing recommendation data in Parquet.</li>
+          </ul>
+        </div></article>
+
+        <article class="job reveal"><div class="job-card">
+          <div class="job-top"><span class="company">St. Jude Children's Research Hospital</span><span class="when">Jun 2020 – Jul 2025</span></div>
+          <div class="sub">
+            <div class="sub-top"><span>Lead Mobile Developer</span><span class="when">2022 – Jul 2025</span></div>
+            <ul>
+              <li>Set technical strategy for the Android and iOS apps; introduced Kotlin Multiplatform to share code across platforms.</li>
+              <li>Delivered HIPAA-compliant, scalable patient-engagement apps; mentored developers on architecture, testing and code quality.</li>
+            </ul>
+          </div>
+          <div class="sub">
+            <div class="sub-top"><span>Senior Android Developer</span><span class="when">2020 – 2022</span></div>
+            <ul>
+              <li>Built Android apps with MVVM and Jetpack Compose; brought TDD, pairing and Agile practices to the team.</li>
+            </ul>
+          </div>
+        </div></article>
+
+        <article class="job reveal"><div class="job-card">
+          <div class="job-top"><span class="company">World Wide Technology</span><span class="when">2014 – 2020</span></div>
+          <div class="title">Software Engineer · St. Louis <span class="badge">formerly Asynchrony</span></div>
+          <ul>
+            <li><span class="k">St. Jude:</span> Android tech lead for St. Jude's app, built by the WWT team, which <b>won a Webby Award</b>.</li>
+            <li><span class="k">Papa John's:</span> rebuilt the Android app on new backend APIs and shipped a full UI redesign.</li>
+            <li>Built Android apps for Panera Bread, Royal Caribbean and other Fortune 500 clients, test-first in a strict XP environment.</li>
+          </ul>
+        </div></article>
+
+        <article class="job reveal"><div class="job-card">
+          <div class="job-top"><span class="company">Bryq</span><span class="when">Nov 2014 – May 2015</span></div>
+          <div class="title">Lead Android Developer · New York</div>
+          <ul><li>Led Android development, introduced a Retrofit and Dagger architecture, and delivered features with stakeholders.</li></ul>
+        </div></article>
+
+        <article class="job reveal" style="padding-bottom:0"><div class="job-card">
+          <div class="job-top"><span class="company">Earlier roles</span><span class="when">2011 – 2014</span></div>
+          <p class="earlier" style="margin-top:8px">Co-Founder and Lead Android Developer, NABR · Tester, Stereotaxis · Sales Engineer, Barry-Wehmiller</p>
+        </div></article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">03</span><h2>Skills</h2><span class="rule"></span></div>
+      <div class="skills">
+        <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mobile</h3><div class="tags">
+          <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Coroutines &amp; Flow</span><span class="tag">Java</span><span class="tag">RxJava</span><span class="tag">Telecom</span><span class="tag">Baseline profiles</span><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">React Native</span>
+        </div></div>
+        <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Real-time</h3><div class="tags">
+          <span class="tag">WebRTC</span><span class="tag">LiveKit</span><span class="tag">Signal protocol</span><span class="tag">RingRTC</span><span class="tag">libsignal</span><span class="tag">protobuf</span>
+        </div></div>
+        <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Backend &amp; cloud</h3><div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">Node</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Rust</span><span class="tag">Ktor</span><span class="tag">Supabase</span><span class="tag">AWS Lambda</span><span class="tag">Docker</span><span class="tag">Firebase</span>
+        </div></div>
+        <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>AI engineering</h3><div class="tags">
+          <span class="tag">Claude Code</span><span class="tag">Agent harnesses</span><span class="tag">Skills &amp; hooks</span><span class="tag">Spec-driven dev</span><span class="tag">AI code review</span><span class="tag">ML fundamentals</span>
+        </div></div>
+        <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>Craft</h3><div class="tags">
+          <span class="tag">Kotlin Multiplatform</span><span class="tag">MVVM</span><span class="tag">Clean Architecture</span><span class="tag">Dagger / Hilt</span><span class="tag">Koin</span><span class="tag">Compiler plugins</span><span class="tag">TDD</span><span class="tag">Espresso</span><span class="tag">Robolectric</span>
+        </div></div>
+        <div class="skill-card reveal"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/></svg>Security</h3><div class="tags">
+          <span class="tag">Mobile pentesting</span><span class="tag">Smali</span><span class="tag">APK reversing</span><span class="tag">Responsible disclosure</span>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="security">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2>Security research</h2><span class="rule"></span></div>
+      <div class="sec-grid">
+        <div class="panel dark reveal">
+          <div class="kicker">Independent researcher · since 2018</div>
+          <div class="big">Recognized by Google and Philips Hue (Signify)</div>
+          <p>Listed on both security thank-you boards for responsibly disclosed vulnerabilities. Handle <a href="https://hackerone.com/emmano">emmano</a> on HackerOne.</p>
+        </div>
+        <div class="panel reveal">
+          <div class="kicker">Disclosures</div>
+          <ul>
+            <li>Valid, resolved HackerOne reports to programs including <b>Verizon</b> (Fortune 500), Rappi and MobiSystems.</li>
+            <li>Private disclosures to retailers Garbarino and Compumundo, helping them fix the issues.</li>
+            <li>Public findings include an insecure Firestore database (MobiSystems) and predictable session IDs enabling account takeover (Garbarino).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="writing">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">05</span><h2>Writing &amp; open source</h2><span class="rule"></span></div>
+      <div class="posts">
+        <a class="post reveal" href="https://medium.com/@emmanuelortiguela/the-day-i-pwned-garbarino-and-compumundo-now-bankrupt-b2e26abd90e7"><div class="meta">Medium · 2026</div><div class="t">The day I pwned Garbarino and Compumundo</div><div class="d">How predictable session IDs allowed account takeover, from a 2020 disclosure.</div><span class="arrow">Read →</span></a>
+        <a class="post reveal" href="https://proandroiddev.com/compose-for-di-35b44ba4099b"><div class="meta">ProAndroidDev · 2025</div><div class="t">Compose for DI?</div><div class="d">Building a dependency-injection framework on the Jetpack Compose runtime, with a Kotlin compiler plugin.</div><span class="arrow">Read →</span></a>
+        <a class="post reveal" href="https://proandroiddev.com/oh-looper-where-is-my-mock-5e4762ba866"><div class="meta">ProAndroidDev · 2020</div><div class="t">Oh Looper. Where is my Mock?</div><div class="d">How Robolectric sandboxes Android classes, and how to test code that depends on Looper.</div><span class="arrow">Read →</span></a>
+        <a class="post reveal" href="https://medium.com/@emmanuelortiguela/are-you-tired-of-rewriting-recyclerview-adapters-f99ec18598bc"><div class="meta">Medium · 2019</div><div class="t">Are you tired of rewriting RecyclerView Adapters?</div><div class="d">Adapt, a Kotlin DSL for RecyclerView adapters built on Data Binding.</div><span class="arrow">Read →</span></a>
+        <div class="post reveal"><div class="meta">Project · 2024 – 2026</div><div class="t">Infact</div><div class="d">Kotlin Multiplatform app for Android and iOS with a Ktor backend, admin and B2B dashboards, and a Chrome extension.</div></div>
+        <a class="post reveal" href="https://github.com/emmano"><div class="meta">Open source · GitHub</div><div class="t">android-mva · Scopes</div><div class="d">Android architecture libraries: an MVA sample app, and simpler Dagger ObjectGraph scopes.</div><span class="arrow">View on GitHub →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">06</span><h2>Education</h2><span class="rule"></span></div>
+      <div class="edu">
+        <a class="panel reveal" href="https://www.coursera.org/account/accomplishments/specialization/WCK98Y9C4CZY"><div class="kicker">Coursera · 2024</div><h4>Machine Learning Specialization</h4><p>DeepLearning.AI and Stanford Online (Andrew Ng)</p></a>
+        <div class="panel reveal"><div class="kicker">2009 – 2011</div><h4>Washington University in St. Louis</h4><p>Biomedical Engineering</p></div>
+        <div class="panel reveal"><div class="kicker">2007 – 2009</div><h4>Lindenwood University</h4><p>Pre-Engineering</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Mobile, real-time or backend: if the problem is interesting, I'll learn whatever it takes. The fastest way to reach me is email.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:emmanuel.ortiguela@gmail.com">emmanuel.ortiguela@gmail.com</a>
+      <a class="btn btn-ghost" href="Emmanuel_Ortiguela_Resume.pdf" download>Download resume (PDF)</a>
+    </div>
+    <div class="fine"><span>© <span id="yr">2026</span> Emmanuel Ortiguela · Madrid, Spain</span><span>English · Español</span></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window && !/HeadlessChrome|bot|crawl|spider/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add('js');
+    // Anything already on screen shows at once; the rest fades in on scroll.
+    // Safety net: everything becomes visible after 3s no matter what.
+    setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')), 3000);
+  }
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px 0px 0px', threshold: 0.01 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+</script>
+</body>
+</html>
