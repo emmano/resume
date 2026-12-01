@@ -8,40 +8,41 @@
 <meta property="og:title" content="Emmanuel Ortiguela · Lead Mobile & Backend Engineer">
 <meta property="og:description" content="Android, Kotlin Multiplatform, real-time communications and security research. Webby Award-winning work for St. Jude.">
 <meta property="og:type" content="profile">
-<meta name="theme-color" content="#10262f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2310262f' stroke='%236fd0c9' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%236fd0c9' text-anchor='middle'%3EEO%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2a1c16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232a1c16' stroke='%23f3a95e' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23f3a95e' text-anchor='middle'%3EEO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f8f6;
-    --surface: #ffffff;
-    --ink: #142028;
-    --muted: #5b6774;
-    --line: #e3e7ea;
-    --accent: #0d7380;
-    --accent-soft: rgba(13, 115, 128, 0.09);
-    --hero: #0e232b;
-    --hero-2: #12343d;
-    --hero-ink: #e4eef0;
-    --hero-muted: #9bb3b9;
-    --glow: #6fd0c9;
-    --shadow: 0 1px 2px rgba(16, 38, 47, .04), 0 8px 24px rgba(16, 38, 47, .06);
+    --bg: #faf6f0;
+    --surface: #fffdf9;
+    --ink: #2b2420;
+    --muted: #7a6a5e;
+    --line: #ece2d6;
+    --accent: #b4532a;
+    --accent-soft: rgba(180, 83, 42, 0.09);
+    --hero: #2a1c16;
+    --hero-2: #4a2a1d;
+    --hero-ink: #f7ece1;
+    --hero-muted: #cdb6a4;
+    --glow: #f3a95e;
+    --glow-rgb: 243, 169, 94;
+    --shadow: 0 1px 2px rgba(74, 42, 22, .05), 0 10px 28px rgba(74, 42, 22, .07);
     --radius: 16px;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b1418;
-      --surface: #111e24;
-      --ink: #e3ecee;
-      --muted: #93a6ad;
-      --line: #1f3038;
-      --accent: #6fd0c9;
-      --accent-soft: rgba(111, 208, 201, 0.1);
-      --hero: #081014;
-      --hero-2: #0e252c;
+      --bg: #17110d;
+      --surface: #221a14;
+      --ink: #f2e7dc;
+      --muted: #b29e8e;
+      --line: #36291f;
+      --accent: #f0a46c;
+      --accent-soft: rgba(240, 164, 108, 0.12);
+      --hero: #120b08;
+      --hero-2: #2f1b12;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
       color-scheme: dark;
     }
@@ -61,7 +62,7 @@
   /* ---------- Nav ---------- */
   nav.top {
     position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--hero) 82%, transparent);
+    background: color-mix(in srgb, var(--hero) 92%, transparent);
     backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
     border-bottom: 1px solid rgba(255,255,255,.06);
   }
@@ -79,7 +80,7 @@
     font-size: 14px; font-weight: 600; text-decoration: none; transition: transform .15s, background .2s, box-shadow .2s;
   }
   .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--glow); color: #0b1d22 !important; box-shadow: 0 6px 20px rgba(111, 208, 201, .25); }
+  .btn-primary { background: var(--glow); color: #2a1608 !important; box-shadow: 0 6px 22px rgba(var(--glow-rgb), .3); }
   .btn-ghost { color: var(--hero-ink) !important; border: 1px solid rgba(255,255,255,.18); }
   .btn-ghost:hover { background: rgba(255,255,255,.06); }
   .btn svg { width: 16px; height: 16px; }
@@ -88,8 +89,8 @@
   .hero {
     position: relative; overflow: hidden; color: var(--hero-ink);
     background:
-      radial-gradient(900px 480px at 85% -10%, rgba(111, 208, 201, .18), transparent 60%),
-      radial-gradient(700px 420px at -10% 110%, rgba(13, 115, 128, .35), transparent 60%),
+      radial-gradient(900px 480px at 85% -10%, rgba(var(--glow-rgb), .22), transparent 60%),
+      radial-gradient(700px 420px at -10% 110%, rgba(196, 92, 48, .38), transparent 60%),
       linear-gradient(160deg, var(--hero) 0%, var(--hero-2) 100%);
     padding: 88px 0 96px;
   }
@@ -104,8 +105,8 @@
     display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .12em;
     text-transform: uppercase; color: var(--glow); margin-bottom: 22px;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 4px rgba(111,208,201,.18); animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(111,208,201,0); } }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 4px rgba(var(--glow-rgb), .2); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(var(--glow-rgb), 0); } }
   h1 {
     font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.02em;
     font-size: clamp(44px, 7.4vw, 84px); line-height: 1.0; color: #fff;
@@ -160,7 +161,7 @@
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
     padding: 24px 26px; transition: transform .2s, box-shadow .2s;
   }
-  .job-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(16,38,47,.05), 0 16px 36px rgba(16,38,47,.09); }
+  .job-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(74,42,22,.06), 0 16px 36px rgba(74,42,22,.1); }
   .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
   .company { font-family: "Fraunces", Georgia, serif; font-size: 23px; font-weight: 600; color: var(--accent); }
   .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); white-space: nowrap; }
@@ -255,9 +256,59 @@
     .job-card { padding: 20px 18px; }
     .brand span.name { display: none; }
   }
+  /* ================= PRINT / SAVE AS PDF =================
+     A separate minimal document: only .cv is printed. */
+  .cv { display: none; }
   @media print {
-    nav.top, .cta, footer .cta { display: none; }
-    .reveal { opacity: 1; transform: none; }
+    @page { size: A4; margin: 15mm 16mm 14mm; }
+    :root { color-scheme: light; }
+    html, body { background: #fff !important; }
+    body > *:not(.cv) { display: none !important; }
+    .cv {
+      display: block; color: #1b1d1f; background: #fff;
+      font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.9pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .cv a { color: inherit; text-decoration: none; }
+    .cv b { font-weight: 600; }
+
+    .cv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding-bottom: 5mm; border-bottom: 0.5pt solid #1b1d1f; }
+    .cv-name { font-family: "Fraunces", Georgia, serif; font-size: 27pt; font-weight: 500; letter-spacing: -0.4pt; line-height: 1; }
+    .cv-title { margin-top: 2.4mm; font-size: 9.6pt; color: #555b61; letter-spacing: .1pt; }
+    .cv-contact { text-align: right; font-size: 8pt; line-height: 1.6; color: #555b61; white-space: nowrap; }
+    .cv-contact a { color: #1b1d1f; }
+
+    .cv-sec { display: grid; grid-template-columns: 27mm 1fr; column-gap: 6mm; padding-top: 5.2mm; }
+    .cv-sec + .cv-sec { margin-top: 0; }
+    .cv-label {
+      font-size: 6.9pt; font-weight: 600; letter-spacing: 1.5pt; text-transform: uppercase; color: #a4482a;
+      padding-top: 0.9mm;
+    }
+    .cv-body > * + * { margin-top: 3.6mm; }
+    .cv p.lead { font-size: 9.3pt; line-height: 1.55; }
+    .cv p.lead + p.lead { margin-top: 1.6mm; }
+
+    .cv-job { break-inside: avoid-page; }
+    .cv-job.split { break-inside: auto; }
+    .cv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; break-after: avoid-page; }
+    .cv-co { font-weight: 600; font-size: 9.6pt; }
+    .cv-co .r { font-weight: 400; color: #555b61; }
+    .cv-when { font-size: 8pt; color: #7a8086; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .cv-role { font-style: italic; color: #3c4146; margin-top: 0.4mm; }
+    .cv-sub { margin-top: 1.6mm; display: flex; justify-content: space-between; align-items: baseline; font-style: italic; color: #3c4146; break-after: avoid-page; }
+    .cv ul { list-style: none; margin-top: 1.2mm; }
+    .cv li { position: relative; padding-left: 3.6mm; margin-top: 0.8mm; break-inside: avoid-page; }
+    .cv li::before { content: "–"; position: absolute; left: 0; color: #9aa0a6; }
+
+    .cv-skills { display: grid; grid-template-columns: 21mm 1fr; gap: 1mm 4mm; }
+    .cv-skills dt { font-weight: 600; }
+    .cv-skills dd { color: #2b2f33; }
+    .cv-list .item { display: flex; justify-content: space-between; gap: 5mm; }
+    .cv-list .item + .item { margin-top: 1mm; }
+    .cv-list .meta { color: #7a8086; white-space: nowrap; font-size: 8pt; }
+    .cv-keep { break-inside: avoid-page; }
+    .cv code { background: none; color: inherit; padding: 0; font-size: .92em; }
+    .cv-head { border-bottom-color: #a4482a; }
   }
 </style>
 </head>
@@ -490,6 +541,134 @@
     <div class="fine"><span>© <span id="yr">2026</span> Emmanuel Ortiguela · Madrid, Spain</span><span>English · Español</span></div>
   </div>
 </footer>
+
+<!-- Print-only resume: what "Print / Save as PDF" produces, and the source of the PDF download (build.sh). -->
+<article class="cv" aria-hidden="true">
+  <div class="cv-head">
+    <div>
+      <div class="cv-name">Emmanuel Ortiguela</div>
+      <div class="cv-title">Lead Mobile &amp; Backend Engineer</div>
+      <div class="cv-title" style="margin-top:0.6mm">Android · Kotlin Multiplatform · Real-time · Security</div>
+    </div>
+    <div class="cv-contact">
+      Madrid, Spain · <a href="mailto:emmanuel.ortiguela@gmail.com">emmanuel.ortiguela@gmail.com</a><br>
+      <a href="https://emmano.github.io/resume/">emmano.github.io/resume</a> · <a href="https://github.com/emmano">github.com/emmano</a><br>
+      <a href="https://www.linkedin.com/in/emmanuel-ortiguela-0869b284">linkedin.com/in/emmanuel-ortiguela-0869b284</a>
+    </div>
+  </div>
+
+  <section class="cv-sec">
+    <div class="cv-label">Profile</div>
+    <div class="cv-body">
+      <div>
+        <p class="lead">Self-taught lead mobile engineer with 12+ years shipping Android and iOS apps: Android tech lead on a <b>Webby Award-winning</b> app for St. Jude, lead mobile developer for St. Jude's HIPAA-compliant patient apps, and consumer apps for Papa John's, Panera and Royal Caribbean. Since 2025, leading Android and building backend services at Jamb, an AI-native calling platform on the Signal stack. Fluent in AI-assisted engineering, and an independent security researcher recognized by <b>Google</b> and <b>Philips Hue</b>.</p>
+        <p class="lead">Deeply curious and quick to learn: I pick up whatever language, platform or system the problem needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-sec">
+    <div class="cv-label">Experience</div>
+    <div class="cv-body">
+      <div class="cv-job split">
+        <div class="cv-row"><div class="cv-co">Jamb <span class="r">· Senior Software Engineer, Mobile &amp; Backend (Consultant)</span></div><div class="cv-when">May 2025 – Present</div></div>
+        <div class="cv-role">AI-native calling and messaging on the Signal protocol stack; Android lead on a mobile, backend and AI team.</div>
+        <ul>
+          <li>Led Android on the team's Signal-Android fork: organizations and business numbers, the AI receptionist, native-dialer calling with attribution and picture-in-picture, and transcripts.</li>
+          <li>Helped take the first native client from prototype to the Play Store in about 4 months (Kotlin, Compose, Koin, LiveKit), with recording, live transcription and translation, and Telecom integration.</li>
+          <li>Built backend features in the TypeScript agent API and CLI (Supabase, AWS): org provisioning with Signal-authenticated sign-up, user groups, phone-number lifecycle and AI answering-service sync.</li>
+          <li>Contributed to the Signal server, Rust calling service, registration service, FastAPI AI server and shared protobuf contracts; extended RingRTC (Rust, WebRTC) for live-call invites, audio-only group calls and raw PCM audio for AI.</li>
+          <li>Put in place and maintain the team's Claude Code harness: <code>CLAUDE.md</code> and scoped rules, spec-driven design docs, custom skills for upstream Signal syncs and pre-merge checks, hooks, and AI PR review in GitHub Actions.</li>
+        </ul>
+      </div>
+
+      <div class="cv-job">
+        <div class="cv-row"><div class="cv-co">Haul <span class="r">· Senior Mobile Engineer (Contract)</span></div><div class="cv-when">Feb 2024 – Aug 2025</div></div>
+        <ul>
+          <li>Main Android engineer on a shopping-deals app: built most of the Kotlin and Compose app (320+ commits), including the feed, trending deals, search with filters, paging with dynamic prefetch, and baseline profiles.</li>
+          <li>Also built feed, search and filtering in SwiftUI, AWS Lambda services for feed caching, and an ML data pipeline producing recommendation data in Parquet.</li>
+        </ul>
+      </div>
+
+      <div class="cv-job">
+        <div class="cv-row"><div class="cv-co">St. Jude Children's Research Hospital</div><div class="cv-when">Jun 2020 – Jul 2025</div></div>
+        <div class="cv-sub"><span>Lead Mobile Developer</span><span class="cv-when">2022 – Jul 2025</span></div>
+        <ul>
+          <li>Set technical strategy for the Android and iOS apps; introduced Kotlin Multiplatform to share code across platforms.</li>
+          <li>Delivered HIPAA-compliant, scalable patient-engagement apps; mentored developers on architecture, testing and code quality.</li>
+        </ul>
+        <div class="cv-sub"><span>Senior Android Developer</span><span class="cv-when">2020 – 2022</span></div>
+        <ul><li>Built Android apps with MVVM and Jetpack Compose; brought TDD, pairing and Agile practices to the team.</li></ul>
+      </div>
+
+      <div class="cv-job">
+        <div class="cv-row"><div class="cv-co">World Wide Technology <span class="r">(Asynchrony) · Software Engineer, St. Louis</span></div><div class="cv-when">2014 – 2020</div></div>
+        <ul>
+          <li>Android tech lead for St. Jude's app, built by the WWT team, which <b>won a Webby Award</b>.</li>
+          <li>Rebuilt Papa John's Android app on new backend APIs and shipped a full UI redesign.</li>
+          <li>Built Android apps for Panera Bread, Royal Caribbean and other Fortune 500 clients, test-first in a strict XP environment. 99th percentile on Pluralsight IQ for Android and Kotlin.</li>
+        </ul>
+      </div>
+
+      <div class="cv-job">
+        <div class="cv-row"><div class="cv-co">Bryq <span class="r">· Lead Android Developer, New York</span></div><div class="cv-when">Nov 2014 – May 2015</div></div>
+        <ul><li>Led Android development, introduced a Retrofit and Dagger architecture, and delivered features with stakeholders.</li></ul>
+      </div>
+
+      <div class="cv-job">
+        <div class="cv-row"><div class="cv-co">Earlier <span class="r">· NABR (Co-Founder) · Stereotaxis · Barry&#8209;Wehmiller</span></div><div class="cv-when">2011 – 2014</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-sec cv-keep">
+    <div class="cv-label">Security</div>
+    <div class="cv-body">
+      <div>
+        <div class="cv-row"><div class="cv-co">Independent security researcher <span class="r">· <a href="https://hackerone.com/emmano">hackerone.com/emmano</a></span></div><div class="cv-when">Since 2018</div></div>
+        <ul>
+          <li>Recognized on the Google and Philips Hue (Signify) security thank-you boards for responsibly disclosed vulnerabilities.</li>
+          <li>Valid, resolved HackerOne reports to programs including Verizon, Rappi and MobiSystems; private disclosures to Garbarino and Compumundo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-sec cv-keep">
+    <div class="cv-label">Skills</div>
+    <div class="cv-body">
+      <dl class="cv-skills">
+        <dt>Mobile</dt><dd>Kotlin, Jetpack Compose, Coroutines &amp; Flow, Java, RxJava, Swift, SwiftUI, React Native</dd>
+        <dt>Multiplatform</dt><dd>Kotlin Multiplatform, Compose Multiplatform, Ktor</dd>
+        <dt>Real-time</dt><dd>WebRTC, LiveKit, Signal protocol (libsignal, RingRTC), protobuf</dd>
+        <dt>Backend</dt><dd>TypeScript, Node, Python, FastAPI, Rust, Supabase, AWS Lambda, Docker, Firebase</dd>
+        <dt>Craft</dt><dd>MVVM, Clean Architecture, Dagger / Hilt, Koin, compiler plugins, TDD, Espresso, Robolectric</dd>
+        <dt>AI</dt><dd>Claude Code, agent harnesses, skills &amp; hooks, spec-driven development, AI code review</dd>
+        <dt>Security</dt><dd>Mobile pentesting, Smali, APK reverse engineering</dd>
+        <dt>Languages</dt><dd>English and Spanish (native)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cv-sec cv-keep">
+    <div class="cv-label">Writing</div>
+    <div class="cv-body cv-list">
+      <div class="item"><a href="https://medium.com/@emmanuelortiguela/the-day-i-pwned-garbarino-and-compumundo-now-bankrupt-b2e26abd90e7">The day I pwned Garbarino and Compumundo</a><span class="meta">Medium · 2026</span></div>
+      <div class="item"><a href="https://proandroiddev.com/compose-for-di-35b44ba4099b">Compose for DI?</a><span class="meta">ProAndroidDev · 2025</span></div>
+      <div class="item"><a href="https://proandroiddev.com/oh-looper-where-is-my-mock-5e4762ba866">Oh Looper. Where is my Mock?</a><span class="meta">ProAndroidDev · 2020</span></div>
+      <div class="item"><a href="https://medium.com/@emmanuelortiguela/are-you-tired-of-rewriting-recyclerview-adapters-f99ec18598bc">Are you tired of rewriting RecyclerView Adapters?</a><span class="meta">Medium · 2019</span></div>
+    </div>
+  </section>
+
+  <section class="cv-sec cv-keep">
+    <div class="cv-label">Education</div>
+    <div class="cv-body cv-list">
+      <div class="item"><span><a href="https://www.coursera.org/account/accomplishments/specialization/WCK98Y9C4CZY"><b>Machine Learning Specialization</b></a>, DeepLearning.AI &amp; Stanford Online (Andrew Ng)</span><span class="meta">2024</span></div>
+      <div class="item"><span><b>Washington University in St. Louis</b>, Biomedical Engineering</span><span class="meta">2009 – 2011</span></div>
+      <div class="item"><span><b>Lindenwood University</b>, Pre-Engineering</span><span class="meta">2007 – 2009</span></div>
+    </div>
+  </section>
+</article>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
