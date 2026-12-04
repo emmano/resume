@@ -79,6 +79,9 @@
   .links { display: flex; gap: 22px; align-items: center; }
   .links a { color: var(--hero-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
   .links a:hover { color: #fff; }
+  .view-switch { display: inline-flex; padding: 2px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; }
+  .links .view-switch a { padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--hero-muted); }
+  .links .view-switch a.on { background: rgba(255,255,255,.13); color: #fff; }
   .links a.lang { border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; }
   .fine a { color: var(--hero-ink); }
   .btn {
@@ -251,7 +254,7 @@
     .stats .stat:last-child { grid-column: span 2; }
     .about, .sec-grid { grid-template-columns: 1fr; }
     .skills, .edu { grid-template-columns: 1fr 1fr; }
-    .links a:not(.btn):not(.lang) { display: none; }
+    .links > a:not(.btn):not(.lang) { display: none; }
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 16px; }
@@ -262,6 +265,8 @@
     .job::before { left: -22px; width: 12px; height: 12px; }
     .job-card { padding: 20px 18px; }
     .brand span.name { display: none; }
+    .links { gap: 10px; }
+    .links .btn { padding: 8px 12px; }
   }
   /* ================= PRINT / SAVE AS PDF =================
      A separate minimal document: only .cv is printed. */
@@ -340,6 +345,7 @@
       <a href="#skills">Habilidades</a>
       <a href="#security">Seguridad</a>
       <a href="#writing">Artículos</a>
+      <span class="view-switch"><a class="on" href="./" aria-current="page">General</a><a href="../security/" hreflang="en" title="Currículum de seguridad (en inglés)">Seguridad</a></span>
       <a class="lang" href="../" hreflang="en" lang="en" title="View in English">EN</a>
       <a class="btn btn-primary" href="Emmanuel_Ortiguela_CV.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
@@ -528,7 +534,7 @@
         <div class="panel reveal">
           <div class="kicker">Reportes</div>
           <ul>
-            <li>Reportes válidos y resueltos en HackerOne para programas como <b>Verizon</b> (Fortune 500), Rappi y MobiSystems.</li>
+            <li>Reportes válidos y resueltos en HackerOne para programas como <b>Verizon</b> (Fortune 500), <b>Rappi</b> (5.000 $ en recompensas) y MobiSystems.</li>
             <li>Vulnerabilidades reportadas de forma responsable a <b>Republic Services</b> (Fortune 500) y <b>UnitedHealthcare</b> (Tennessee).</li>
             <li>Reportes privados a las cadenas Garbarino y Compumundo, ayudándolas a corregir los fallos.</li>
             <li>También reporté a <b>Hy-Vee</b> (app de supermercado), <b>TicketSpice</b>, <b>RabbitAir</b>, <b>Freelap USA</b>, <b>PedidosYa</b>, <b>Makro</b> (Argentina), <b>Seguros Rivadavia</b> y <b>Grido</b>.</li>
@@ -674,7 +680,7 @@
         <div class="cv-row"><div class="cv-co">Investigador de seguridad independiente <span class="r">· <a href="https://hackerone.com/emmano">hackerone.com/emmano</a></span></div><div class="cv-when">Desde 2018</div></div>
         <ul>
           <li>Incluido en las listas de agradecimiento de seguridad de Google y Philips Hue (Signify) por vulnerabilidades reportadas de forma responsable.</li>
-          <li>Reportes válidos y resueltos en HackerOne para programas como Verizon, Rappi y MobiSystems; reportes a Republic Services, UnitedHealthcare (Tennessee), Hy-Vee, RabbitAir y otros.</li>
+          <li>Reportes válidos y resueltos en HackerOne para programas como Verizon, Rappi (5.000 $ en recompensas) y MobiSystems; reportes a Republic Services, UnitedHealthcare (Tennessee), Hy-Vee, RabbitAir y otros.</li>
         </ul>
       </div>
     </div>

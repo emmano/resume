@@ -12,3 +12,4 @@ render() {
 }
 render index.html    Emmanuel_Ortiguela_Resume.pdf
 render es/index.html es/Emmanuel_Ortiguela_CV.pdf
+render security/index.html security/Emmanuel_Ortiguela_Security_Resume.pdf

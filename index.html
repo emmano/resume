@@ -78,6 +78,9 @@
   .links { display: flex; gap: 22px; align-items: center; }
   .links a { color: var(--hero-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
   .links a:hover { color: #fff; }
+  .view-switch { display: inline-flex; padding: 2px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; }
+  .links .view-switch a { padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--hero-muted); }
+  .links .view-switch a.on { background: rgba(255,255,255,.13); color: #fff; }
   .links a.lang { border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; }
   .fine a { color: var(--hero-ink); }
   .btn {
@@ -250,7 +253,7 @@
     .stats .stat:last-child { grid-column: span 2; }
     .about, .sec-grid { grid-template-columns: 1fr; }
     .skills, .edu { grid-template-columns: 1fr 1fr; }
-    .links a:not(.btn):not(.lang) { display: none; }
+    .links > a:not(.btn):not(.lang) { display: none; }
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 16px; }
@@ -261,6 +264,8 @@
     .job::before { left: -22px; width: 12px; height: 12px; }
     .job-card { padding: 20px 18px; }
     .brand span.name { display: none; }
+    .links { gap: 10px; }
+    .links .btn { padding: 8px 12px; }
   }
   /* ================= PRINT / SAVE AS PDF =================
      A separate minimal document: only .cv is printed. */
@@ -329,6 +334,7 @@
       <a href="#skills">Skills</a>
       <a href="#security">Security</a>
       <a href="#writing">Writing</a>
+      <span class="view-switch"><a class="on" href="./" aria-current="page">General</a><a href="security/">Security</a></span>
       <a class="lang" href="es/" hreflang="es" lang="es" title="Ver en español">ES</a>
       <a class="btn btn-primary" href="Emmanuel_Ortiguela_Resume.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
@@ -512,12 +518,12 @@
         <div class="panel dark reveal">
           <div class="kicker">Independent researcher · since 2018</div>
           <div class="big">Recognized by Google and Philips Hue (Signify)</div>
-          <p>Listed on both security thank-you boards for responsibly disclosed vulnerabilities. Handle <a href="https://hackerone.com/emmano">emmano</a> on HackerOne.</p>
+          <p>Listed on both security thank-you boards for responsibly disclosed vulnerabilities. Handle <a href="https://hackerone.com/emmano">emmano</a> on HackerOne. <a href="security/">Full security résumé →</a></p>
         </div>
         <div class="panel reveal">
           <div class="kicker">Disclosures</div>
           <ul>
-            <li>Valid, resolved HackerOne reports to programs including <b>Verizon</b> (Fortune 500), Rappi and MobiSystems.</li>
+            <li>Valid, resolved HackerOne reports to programs including <b>Verizon</b> (Fortune 500), <b>Rappi</b> ($5,000 in bounties) and MobiSystems.</li>
             <li>Responsibly disclosed vulnerabilities to <b>Republic Services</b> (Fortune 500) and <b>UnitedHealthcare</b> (Tennessee).</li>
             <li>Private disclosures to retailers Garbarino and Compumundo, helping them fix the issues.</li>
             <li>Also disclosed to <b>Hy-Vee</b> (grocery app), <b>TicketSpice</b>, <b>RabbitAir</b>, <b>Freelap USA</b>, <b>PedidosYa</b>, <b>Makro</b> (Argentina), <b>Seguros Rivadavia</b> and <b>Grido</b>.</li>
@@ -663,7 +669,7 @@
         <div class="cv-row"><div class="cv-co">Independent security researcher <span class="r">· <a href="https://hackerone.com/emmano">hackerone.com/emmano</a></span></div><div class="cv-when">Since 2018</div></div>
         <ul>
           <li>Recognized on the Google and Philips Hue (Signify) security thank-you boards for responsibly disclosed vulnerabilities.</li>
-          <li>Valid, resolved HackerOne reports to programs including Verizon, Rappi and MobiSystems; disclosures to Republic Services, UnitedHealthcare (Tennessee), Hy-Vee, RabbitAir and others.</li>
+          <li>Valid, resolved HackerOne reports to programs including Verizon, Rappi ($5,000 in bounties) and MobiSystems; disclosures to Republic Services, UnitedHealthcare (Tennessee), Hy-Vee, RabbitAir and others.</li>
         </ul>
       </div>
     </div>
@@ -701,7 +707,6 @@
     <div class="cv-body cv-list">
       <div class="item"><span><a href="https://www.coursera.org/account/accomplishments/specialization/WCK98Y9C4CZY"><b>Machine Learning Specialization</b></a>, DeepLearning.AI &amp; Stanford Online (Andrew Ng)</span><span class="meta">2024</span></div>
       <div class="item"><span><b>Washington University in St. Louis</b>, B.S. in Biomedical Engineering</span><span class="meta">2011</span></div>
-      <div class="item"><span><b>Lindenwood University</b>, Pre-Engineering</span><span class="meta">2007 – 2009</span></div>
     </div>
   </section>
 </article>
